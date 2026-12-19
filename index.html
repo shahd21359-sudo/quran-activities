@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أنشطة قرآنية</title>
+<meta name="claude:search" content="موقع عربي مجاني لأنشطة الدورات والحلقات القرآنية يستعمله أي أحد بدون تسجيل. فيه أنشطة محوسبة تفاعلية: ترتيب الآيات، إكمال الكلمة الناقصة، توصيل السورة برقمها، أحكام النون الساكنة، والآية التالية، ومن أي سورة، وعدد الآيات، وأحكام الميم الساكنة، ومسابقة معلومات، على سور جزء عمّ كاملة مع الفاتحة. وفيه أوراق عمل جاهزة للطباعة بمقاس A4 مع ورقة إجابات، وجدول متابعة حفظ، وشهادة تقدير. تصميم أخضر مزرق مع ذهبي. Quran worksheets, printable Islamic activities, interactive Quran games for kids.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f2,#0b1716);--ink:light-dark(#14201f,#ece6d8);--mut:light-dark(#4f5c5a,#a9b3b0);
+--teal:#0d4a47;--teal2:#0a3a38;--gold:#d9a441;--card:light-dark(#fff,#12211f);--line:light-dark(#e6dfd0,#22332f);--soft:light-dark(#f1ead9,#152826);
+--ok:#1f9d55;--bad:#d64545;--hi:light-dark(#0d4a47,#9fd6cd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Amiri,"Times New Roman",serif;line-height:1.15;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 24px}
+button,.btn{font:inherit;font-weight:700;min-height:44px;padding:10px 20px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--teal);color:#fff}
+.btn.gold{background:var(--gold);color:#1d1608}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid #ffffff66}
+button.lite{background:var(--soft);color:var(--ink);font-weight:500}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+select,input{font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:46px;width:100%}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--teal2);color:#fff;padding:10px max(5vw,16px);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav .logo{display:flex;align-items:center;gap:10px;font-family:Amiri,serif;font-size:22px;font-weight:700;text-decoration:none}
+nav .links{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto}
+nav .links a{text-decoration:none;padding:8px 12px;border-radius:8px;white-space:nowrap}
+nav .links a:hover{background:#ffffff14}
+
+.hero{background:var(--teal);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,60px);margin-bottom:14px}
+.hero p{font-size:18px;opacity:.9;max-width:46ch;margin:0 0 24px}
+.ayah{font-family:Amiri,serif;font-size:22px;color:var(--gold);margin-bottom:12px}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.door{display:block;text-decoration:none;background:#ffffff12;border:1px solid #ffffff2a;border-radius:18px;padding:18px}
+.door:hover{background:#ffffff1f}
+.door b{display:block;font-size:20px;font-family:Amiri,serif;color:var(--gold)}
+.door span{font-size:14px;opacity:.85}
+.door svg{width:34px;height:34px;stroke:var(--gold);fill:none;stroke-width:1.6;margin-bottom:6px}
+.free{margin-top:18px;font-size:14px;opacity:.85}
+.hero .art{width:100%;height:auto;display:block}
+.pat{position:absolute;inset:0;opacity:.07;pointer-events:none;width:100%;height:100%}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero .art{max-width:380px;margin-inline:auto;order:-1}}
+@media(max-width:420px){.doors{grid-template-columns:1fr}}
+
+/* interactive */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.tabs button{flex:none;background:var(--soft);color:var(--ink);font-weight:500}
+.tabs button[aria-selected=true]{background:var(--teal);color:#fff}
+.player{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,30px)}
+.phead{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
+.phead h3{font-size:28px}
+.phead p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.phead .ctl{margin-inline-start:auto;display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.phead select{width:auto;min-width:150px}
+.score{display:flex;gap:16px;font-size:15px;color:var(--mut);margin-bottom:14px;flex-wrap:wrap}
+.score b{color:var(--ink);font-size:18px}
+.prog{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.quran{font-family:Amiri,serif;font-size:clamp(22px,3vw,28px);line-height:1.9}
+.done-list{display:grid;gap:8px;margin-bottom:16px}
+.done-list div{background:light-dark(#e6f4ec,#173a2a);border-radius:12px;padding:8px 14px}
+.done-list span{color:var(--gold);font-weight:700;margin-inline-end:6px;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:16px}
+.pool{display:flex;flex-wrap:wrap;gap:10px}
+.pool button,.opts button{background:var(--soft);color:var(--ink);font-family:Amiri,serif;font-size:clamp(20px,2.6vw,24px);font-weight:400;border-radius:14px;padding:8px 18px;border:2px solid transparent;text-align:start;line-height:1.6}
+.pool button:hover,.opts button:hover{border-color:var(--gold)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin-top:14px}
+.opts.sans button{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:500}
+.ok{background:var(--ok)!important;color:#fff!important}
+.bad{background:var(--bad)!important;color:#fff!important;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.blank{display:inline-block;min-width:3.5em;border-bottom:3px dashed var(--gold);text-align:center;color:var(--ok)}
+.q{font-size:20px;font-weight:700;margin-bottom:6px}
+.explain{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--soft);font-size:15px}
+.match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.match .col{display:grid;gap:10px}
+.match button{background:var(--soft);color:var(--ink);font-size:18px;font-weight:500;border:2px solid transparent}
+.match button.sel{border-color:var(--gold);background:light-dark(#fbefd4,#3a2f17)}
+.match button.ok{opacity:.75}
+.win{text-align:center;padding:24px 10px}
+.win h3{font-size:36px;color:var(--gold);margin-bottom:6px}
+.win p{color:var(--mut);margin:0 0 16px}
+.next{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+
+/* print studio */
+.print{background:var(--soft)}
+.studio{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:14px;position:sticky;top:76px}
+.types{display:grid;gap:8px}
+.types button{background:var(--soft);color:var(--ink);font-weight:500;justify-content:flex-start;border-radius:12px;text-align:start}
+.types button[aria-pressed=true]{background:var(--teal);color:#fff}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500;min-height:44px}
+.chk input{width:22px;height:22px;min-height:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pnote{font-size:13px;color:var(--mut);margin:0}
+.paper{overflow-x:auto;padding:6px}
+.paper .sheet{box-shadow:0 10px 30px #0003;margin-inline:auto}
+@media(max-width:860px){.studio{grid-template-columns:1fr}.panel{position:static}}
+
+footer{background:var(--teal2);color:#ffffffcc;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+#printArea{display:none}
+[hidden]{display:none!important}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block}
+  body{background:#fff}
+}
+</style>
+<style id="sheetcss">
+@page{size:A4;margin:0}
+.sheet{width:794px;min-height:1123px;background:#fff;color:#111;padding:56px 60px;font:17px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif;direction:rtl;position:relative;color-scheme:light}
+.sheet+.sheet{margin-top:24px}
+.sheet .frame{position:absolute;inset:22px;border:2px solid #0d4a47;border-radius:10px;pointer-events:none}
+.sheet .frame::after{content:"";position:absolute;inset:6px;border:1px solid #d9a441;border-radius:6px}
+.sheet h1{font-family:Amiri,serif;font-size:36px;color:#0d4a47;text-align:center;margin:0 0 4px;line-height:1.3}
+.sheet .sub{text-align:center;color:#555;margin:0 0 18px;font-size:15px}
+.sheet .fields{display:flex;gap:18px;justify-content:space-between;border-bottom:2px solid #d9a441;padding-bottom:10px;margin-bottom:22px;font-size:15px}
+.sheet .fields span{flex:1;white-space:nowrap}
+.sheet .fields i{display:inline-block;border-bottom:1px dotted #333;width:70%;font-style:normal;vertical-align:bottom}
+.sheet .ins{background:#f4efe2;border-radius:8px;padding:8px 14px;margin-bottom:20px;font-size:15px}
+.sheet .qv{font-family:Amiri,serif;font-size:24px;line-height:2.1}
+.sheet ol,.sheet ul{margin:0;padding:0;list-style:none}
+.sheet .ord li{display:flex;gap:16px;align-items:center;padding:8px 0;border-bottom:1px dashed #ccc}
+.sheet .box{flex:none;width:44px;height:44px;border:2px solid #0d4a47;border-radius:8px;display:grid;place-items:center;font-weight:700;color:#0d4a47}
+.sheet .gap{display:inline-block;min-width:110px;border-bottom:2px solid #333;text-align:center;color:#0d4a47;margin:0 4px}
+.sheet .bank{display:flex;flex-wrap:wrap;gap:10px;border:2px dashed #d9a441;border-radius:10px;padding:10px 14px;margin-bottom:20px;font-family:Amiri,serif;font-size:22px}
+.sheet .bank span{padding:0 8px}
+.sheet .fill li{padding:6px 0}
+.sheet .mt{display:grid;grid-template-columns:1fr 120px 1fr;row-gap:22px;align-items:center;font-size:20px}
+.sheet .mt .a{border:2px solid #0d4a47;border-radius:10px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center}
+.sheet .mt .b{border:2px solid #d9a441;border-radius:10px;padding:8px 14px;text-align:center;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.sheet .dot{width:12px;height:12px;border-radius:50%;background:#333;display:inline-block}
+.sheet table{width:100%;border-collapse:collapse;font-size:16px}
+.sheet th{background:#0d4a47;color:#fff;padding:10px;font-weight:700}
+.sheet td{border:1.5px solid #999;padding:10px;height:52px;text-align:center}
+.sheet td.w{font-family:Amiri,serif;font-size:22px}
+.sheet .key{font-size:14px;color:#555;margin-top:18px;border-top:1px solid #ddd;padding-top:10px}
+.sheet .foot{position:absolute;bottom:34px;left:0;right:0;text-align:center;font-size:12px;color:#888}
+.sheet .stars{letter-spacing:6px;color:#d9a441;font-size:20px}
+.sheet.cert{min-height:0;height:794px;width:1123px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px}
+.sheet.cert .frame{border-width:6px;inset:26px}
+.sheet.cert .frame::after{inset:12px;border-width:3px}
+.sheet.cert h1{font-size:72px}
+.sheet.cert .to{font-size:22px;color:#444;margin:18px 0 6px}
+.sheet.cert .nm{font-family:Amiri,serif;font-size:56px;color:#b07d1e;border-bottom:2px solid #d9a441;min-width:460px;padding:0 30px;line-height:1.5}
+.sheet.cert .why{font-size:22px;max-width:760px;margin:20px auto 0;line-height:1.9}
+.sheet.cert .sig{display:flex;justify-content:space-between;width:80%;margin-top:60px;font-size:17px;color:#444}
+.sheet.cert .sig span{border-top:1.5px solid #555;padding-top:6px;min-width:200px}
+.sheet.cert .orn{width:120px;height:120px;margin-bottom:6px}
+.sheet .ansh{color:#b07d1e}
+.sheet .wr li{display:flex;gap:14px;align-items:flex-end;padding:6px 0}
+.sheet .wr .qv{flex:none;font-size:22px}
+.sheet .ln{flex:1;border-bottom:1.5px dotted #555;height:34px}
+.sheet .nx li{padding:8px 0 12px;border-bottom:1px dashed #ccc}
+.sheet .nx .ln{height:44px;display:block}
+@media print{.sheet{box-shadow:none!important;margin:0!important;page-break-after:always;break-after:page}.sheet.cert{width:297mm;height:210mm}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top">
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="#d9a441" stroke-width="2"><rect x="7" y="7" width="18" height="18"/><rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)"/></g><circle cx="16" cy="16" r="3" fill="#d9a441"/></svg>
+    أنشطة قرآنية
+  </a>
+  <div class="links">
+    <a href="#play">أنشطة محوسبة</a>
+    <a href="#print">أوراق للطباعة</a>
+    <a href="#about">عن الموقع</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <svg class="pat" aria-hidden="true"><defs><pattern id="p" width="60" height="60" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.2"><rect x="15" y="15" width="30" height="30"/><rect x="15" y="15" width="30" height="30" transform="rotate(45 30 30)"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>
+  <div class="wrap">
+    <div>
+      <div class="ayah">﴿ وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ ﴾</div>
+      <h1>أنشطة قرآنية للحلقات والدورات</h1>
+      <p>ألعاب تفاعلية يحلّها الطالب على الجوال أو الحاسوب، وأوراق عمل جاهزة يطبعها المعلم بمقاس A4 مع ورقة الإجابات.</p>
+      <div class="doors">
+        <a class="door" href="#play"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M10 8l4 2-4 2z"/></svg><b>أنشطة محوسبة</b><span>٩ أنشطة بتصحيح فوري</span></a>
+        <a class="door" href="#print"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg><b>أوراق للطباعة</b><span>١٠ نماذج قابلة للتخصيص</span></a>
+      </div>
+      <div class="free">مجاني للجميع · بدون تسجيل دخول · يعمل على أي جهاز</div>
+    </div>
+    <svg class="art" viewBox="0 0 480 400" role="img" aria-label="مصحف مفتوح على رحل خشبي، وبجانبه جهاز لوحي وورقة نشاط مطبوعة">
+      <defs>
+        <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a2b"/><stop offset="1" stop-color="#6b4220"/></linearGradient>
+        <linearGradient id="pg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#efe3c8"/></linearGradient>
+        <linearGradient id="pg2" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#efe3c8"/></linearGradient>
+        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#145d58"/><stop offset="1" stop-color="#0a3a38"/></linearGradient>
+      </defs>
+      <circle cx="240" cy="190" r="170" fill="#ffffff0d"/>
+      <!-- printed sheet (back left) -->
+      <g transform="rotate(-9 110 210)">
+        <rect x="40" y="90" width="150" height="205" rx="6" fill="#04201f" opacity=".35" transform="translate(8 10)"/>
+        <rect x="40" y="90" width="150" height="205" rx="6" fill="#fff"/>
+        <rect x="50" y="100" width="130" height="185" rx="4" fill="none" stroke="#0d4a47" stroke-width="2"/>
+        <rect x="80" y="112" width="70" height="8" rx="4" fill="#0d4a47"/>
+        <path d="M62 132h106" stroke="#d9a441" stroke-width="2"/>
+        <g fill="none" stroke="#0d4a47" stroke-width="2"><rect x="150" y="146" width="18" height="18" rx="3"/><rect x="150" y="176" width="18" height="18" rx="3"/><rect x="150" y="206" width="18" height="18" rx="3"/><rect x="150" y="236" width="18" height="18" rx="3"/></g>
+        <g stroke="#9aa5a3" stroke-width="5" stroke-linecap="round"><path d="M64 155h76M74 185h66M60 215h80M70 245h70"/></g>
+        <text x="159" y="160" font-size="13" text-anchor="middle" fill="#b07d1e" font-weight="700">٢</text>
+        <text x="159" y="190" font-size="13" text-anchor="middle" fill="#b07d1e" font-weight="700">١</text>
+      </g>
+      <!-- tablet (back right) -->
+      <g transform="rotate(8 370 200)">
+        <rect x="300" y="80" width="150" height="215" rx="18" fill="#04201f" opacity=".35" transform="translate(8 10)"/>
+        <rect x="300" y="80" width="150" height="215" rx="18" fill="#1c2b2a"/>
+        <rect x="310" y="94" width="130" height="187" rx="8" fill="url(#scr)"/>
+        <rect x="322" y="108" width="106" height="8" rx="4" fill="#d9a441"/>
+        <rect x="322" y="130" width="106" height="30" rx="8" fill="#1f9d55"/>
+        <path d="M335 145l7 7 13-13" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="322" y="168" width="106" height="30" rx="8" fill="#ffffff22"/>
+        <rect x="322" y="206" width="106" height="30" rx="8" fill="#ffffff22"/>
+        <rect x="322" y="250" width="60" height="18" rx="9" fill="#d9a441"/>
+      </g>
+      <!-- rahl & book (front) -->
+      <ellipse cx="240" cy="380" rx="140" ry="12" fill="#04201f" opacity=".45"/>
+      <path d="M160 375L300 250l14 12L176 388z" fill="url(#wood)"/>
+      <path d="M320 375L180 250l-14 12 138 126z" fill="#9b6a36"/>
+      <path d="M240 248Q190 230 128 242L112 310Q180 298 240 318Z" fill="url(#pg)"/>
+      <path d="M240 248Q290 230 352 242L368 310Q300 298 240 318Z" fill="url(#pg2)"/>
+      <path d="M112 310Q180 298 240 318Q300 298 368 310l3 8Q300 306 240 326Q180 306 109 318z" fill="#d9a441"/>
+      <path d="M240 248v70" stroke="#c9b48a" stroke-width="2"/>
+      <g stroke="#5b4a2e" stroke-width="2.2" stroke-linecap="round" opacity=".55">
+        <path d="M140 258q45-8 88 2M137 270q46-8 91 2M134 282q47-8 94 2M131 294q48-8 97 2"/>
+        <path d="M252 260q43-10 88-2M252 272q45-10 91-2M252 284q46-10 94-2M252 296q48-10 97-2"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="band" id="play">
+  <div class="wrap">
+    <h2>أنشطة محوسبة</h2>
+    <p class="lead">اختر النشاط والسورة، ويحلّها الطالب بالضغط على الإجابة. التصحيح فوري، والنقاط تظهر في الأعلى.</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="player" id="player"></div>
+  </div>
+</section>
+
+<section class="band print" id="print">
+  <div class="wrap">
+    <h2>أوراق عمل للطباعة</h2>
+    <p class="lead">اختر نوع الورقة وخصّصها، ثم اطبعها أو احفظها PDF. كل خلط جديد يعطي ورقة مختلفة، فتقدر توزّع نماذج متعددة على الطلاب.</p>
+    <div class="studio">
+      <div class="panel">
+        <div class="types" id="ptypes"></div>
+        <label id="psurahL">السورة<select id="psurah"></select></label>
+        <div class="row2">
+          <label>اسم الحلقة<input id="pclass" placeholder="مثلاً: حلقة الفجر"></label>
+          <label>اسم المعلم<input id="pteacher" placeholder="اختياري"></label>
+        </div>
+        <label id="pnameL">اسم الطالب<input id="pname" placeholder="يُترك فارغًا ليكتبه الطالب"></label>
+        <label id="preasonL" hidden>سبب التكريم<input id="preason" value="لتميّزه في حفظ كتاب الله وحسن تلاوته"></label>
+        <label class="chk" id="pkeyL"><input type="checkbox" id="pkey"> إضافة صفحة الإجابات</label>
+        <div class="row2">
+          <button type="button" class="lite" id="pshuf">خلط جديد</button>
+          <button type="button" class="gold btn" id="pgo">طباعة / PDF</button>
+        </div>
+        <p class="pnote" id="pmsg">من نافذة الطباعة اختر «حفظ بصيغة PDF» إن أردت ملفًا.</p>
+      </div>
+      <div class="paper" id="paper"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <h2>عن الموقع</h2>
+    <p class="lead">موقع مجاني لكل معلم وطالب ووليّ أمر، بلا حسابات ولا إعلانات. النصوص القرآنية مكتوبة بالرسم الإملائي دون تشكيل لتسهيل الأنشطة، فيُرجى مراجعة التلاوة من المصحف.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>«خيركم من تعلّم القرآن وعلّمه»</span>
+    <span>استعمله وشاركه بحرّية</span>
+  </div>
+</footer>
+
+<div id="printArea"></div>
+
+<script>
+{
+/* ---------- data ---------- */
+const S = {
+  "الفاتحة":["بسم الله الرحمن الرحيم","الحمد لله رب العالمين","الرحمن الرحيم","مالك يوم الدين","إياك نعبد وإياك نستعين","اهدنا الصراط المستقيم","صراط الذين أنعمت عليهم غير المغضوب عليهم ولا الضالين"],
+  "الإخلاص":["قل هو الله أحد","الله الصمد","لم يلد ولم يولد","ولم يكن له كفوا أحد"],
+  "الفلق":["قل أعوذ برب الفلق","من شر ما خلق","ومن شر غاسق إذا وقب","ومن شر النفاثات في العقد","ومن شر حاسد إذا حسد"],
+  "الناس":["قل أعوذ برب الناس","ملك الناس","إله الناس","من شر الوسواس الخناس","الذي يوسوس في صدور الناس","من الجنة والناس"],
+  "الكوثر":["إنا أعطيناك الكوثر","فصل لربك وانحر","إن شانئك هو الأبتر"],
+  "العصر":["والعصر","إن الإنسان لفي خسر","إلا الذين آمنوا وعملوا الصالحات وتواصوا بالحق وتواصوا بالصبر"],
+  "النصر":["إذا جاء نصر الله والفتح","ورأيت الناس يدخلون في دين الله أفواجا","فسبح بحمد ربك واستغفره إنه كان توابا"],
+  "قريش":["لإيلاف قريش","إيلافهم رحلة الشتاء والصيف","فليعبدوا رب هذا البيت","الذي أطعمهم من جوع وآمنهم من خوف"],
+  "الماعون":["أرأيت الذي يكذب بالدين","فذلك الذي يدع اليتيم","ولا يحض على طعام المسكين","فويل للمصلين","الذين هم عن صلاتهم ساهون","الذين هم يراءون","ويمنعون الماعون"],
+  "الكافرون":["قل يا أيها الكافرون","لا أعبد ما تعبدون","ولا أنتم عابدون ما أعبد","ولا أنا عابد ما عبدتم","ولا أنتم عابدون ما أعبد","لكم دينكم ولي دين"],
+  "المسد":["تبت يدا أبي لهب وتب","ما أغنى عنه ماله وما كسب","سيصلى نارا ذات لهب","وامرأته حمالة الحطب","في جيدها حبل من مسد"],
+  "الهمزة":["ويل لكل همزة لمزة","الذي جمع مالا وعدده","يحسب أن ماله أخلده","كلا لينبذن في الحطمة","وما أدراك ما الحطمة","نار الله الموقدة","التي تطلع على الأفئدة","إنها عليهم مؤصدة","في عمد ممددة"],
+  "التكاثر":["ألهاكم التكاثر","حتى زرتم المقابر","كلا سوف تعلمون","ثم كلا سوف تعلمون","كلا لو تعلمون علم اليقين","لترون الجحيم","ثم لترونها عين اليقين","ثم لتسألن يومئذ عن النعيم"],
+  "القارعة":["القارعة","ما القارعة","وما أدراك ما القارعة","يوم يكون الناس كالفراش المبثوث","وتكون الجبال كالعهن المنفوش","فأما من ثقلت موازينه","فهو في عيشة راضية","وأما من خفت موازينه","فأمه هاوية","وما أدراك ما هيه","نار حامية"],
+  "العاديات":["والعاديات ضبحا","فالموريات قدحا","فالمغيرات صبحا","فأثرن به نقعا","فوسطن به جمعا","إن الإنسان لربه لكنود","وإنه على ذلك لشهيد","وإنه لحب الخير لشديد","أفلا يعلم إذا بعثر ما في القبور","وحصل ما في الصدور","إن ربهم بهم يومئذ لخبير"],
+  "الزلزلة":["إذا زلزلت الأرض زلزالها","وأخرجت الأرض أثقالها","وقال الإنسان ما لها","يومئذ تحدث أخبارها","بأن ربك أوحى لها","يومئذ يصدر الناس أشتاتا ليروا أعمالهم","فمن يعمل مثقال ذرة خيرا يره","ومن يعمل مثقال ذرة شرا يره"],
+  "القدر":["إنا أنزلناه في ليلة القدر","وما أدراك ما ليلة القدر","ليلة القدر خير من ألف شهر","تنزل الملائكة والروح فيها بإذن ربهم من كل أمر","سلام هي حتى مطلع الفجر"],
+  "التين":["والتين والزيتون","وطور سينين","وهذا البلد الأمين","لقد خلقنا الإنسان في أحسن تقويم","ثم رددناه أسفل سافلين","إلا الذين آمنوا وعملوا الصالحات فلهم أجر غير ممنون","فما يكذبك بعد بالدين","أليس الله بأحكم الحاكمين"],
+  "الشرح":["ألم نشرح لك صدرك","ووضعنا عنك وزرك","الذي أنقض ظهرك","ورفعنا لك ذكرك","فإن مع العسر يسرا","إن مع العسر يسرا","فإذا فرغت فانصب","وإلى ربك فارغب"],
+  "الضحى":["والضحى","والليل إذا سجى","ما ودعك ربك وما قلى","وللآخرة خير لك من الأولى","ولسوف يعطيك ربك فترضى","ألم يجدك يتيما فآوى","ووجدك ضالا فهدى","ووجدك عائلا فأغنى","فأما اليتيم فلا تقهر","وأما السائل فلا تنهر","وأما بنعمة ربك فحدث"],
+  "النبأ":["عم يتساءلون", "عن النبإ العظيم", "الذي هم فيه مختلفون", "كلا سيعلمون", "ثم كلا سيعلمون", "ألم نجعل الأرض مهادا", "والجبال أوتادا", "وخلقناكم أزواجا", "وجعلنا نومكم سباتا", "وجعلنا الليل لباسا", "وجعلنا النهار معاشا", "وبنينا فوقكم سبعا شدادا", "وجعلنا سراجا وهاجا", "وأنزلنا من المعصرات ماء ثجاجا", "لنخرج به حبا ونباتا", "وجنات ألفافا", "إن يوم الفصل كان ميقاتا", "يوم ينفخ في الصور فتأتون أفواجا", "وفتحت السماء فكانت أبوابا", "وسيرت الجبال فكانت سرابا", "إن جهنم كانت مرصادا", "للطاغين مآبا", "لابثين فيها أحقابا", "لا يذوقون فيها بردا ولا شرابا", "إلا حميما وغساقا", "جزاء وفاقا", "إنهم كانوا لا يرجون حسابا", "وكذبوا بآياتنا كذابا", "وكل شيء أحصيناه كتابا", "فذوقوا فلن نزيدكم إلا عذابا", "إن للمتقين مفازا", "حدائق وأعنابا", "وكواعب أترابا", "وكأسا دهاقا", "لا يسمعون فيها لغوا ولا كذابا", "جزاء من ربك عطاء حسابا", "رب السماوات والأرض وما بينهما الرحمن لا يملكون منه خطابا", "يوم يقوم الروح والملائكة صفا لا يتكلمون إلا من أذن له الرحمن وقال صوابا", "ذلك اليوم الحق فمن شاء اتخذ إلى ربه مآبا", "إنا أنذرناكم عذابا قريبا يوم ينظر المرء ما قدمت يداه ويقول الكافر يا ليتني كنت ترابا"],
+  "النازعات":["والنازعات غرقا", "والناشطات نشطا", "والسابحات سبحا", "فالسابقات سبقا", "فالمدبرات أمرا", "يوم ترجف الراجفة", "تتبعها الرادفة", "قلوب يومئذ واجفة", "أبصارها خاشعة", "يقولون أئنا لمردودون في الحافرة", "أئذا كنا عظاما نخرة", "قالوا تلك إذا كرة خاسرة", "فإنما هي زجرة واحدة", "فإذا هم بالساهرة", "هل أتاك حديث موسى", "إذ ناداه ربه بالواد المقدس طوى", "اذهب إلى فرعون إنه طغى", "فقل هل لك إلى أن تزكى", "وأهديك إلى ربك فتخشى", "فأراه الآية الكبرى", "فكذب وعصى", "ثم أدبر يسعى", "فحشر فنادى", "فقال أنا ربكم الأعلى", "فأخذه الله نكال الآخرة والأولى", "إن في ذلك لعبرة لمن يخشى", "أأنتم أشد خلقا أم السماء بناها", "رفع سمكها فسواها", "وأغطش ليلها وأخرج ضحاها", "والأرض بعد ذلك دحاها", "أخرج منها ماءها ومرعاها", "والجبال أرساها", "متاعا لكم ولأنعامكم", "فإذا جاءت الطامة الكبرى", "يوم يتذكر الإنسان ما سعى", "وبرزت الجحيم لمن يرى", "فأما من طغى", "وآثر الحياة الدنيا", "فإن الجحيم هي المأوى", "وأما من خاف مقام ربه ونهى النفس عن الهوى", "فإن الجنة هي المأوى", "يسألونك عن الساعة أيان مرساها", "فيم أنت من ذكراها", "إلى ربك منتهاها", "إنما أنت منذر من يخشاها", "كأنهم يوم يرونها لم يلبثوا إلا عشية أو ضحاها"],
+  "عبس":["عبس وتولى", "أن جاءه الأعمى", "وما يدريك لعله يزكى", "أو يذكر فتنفعه الذكرى", "أما من استغنى", "فأنت له تصدى", "وما عليك ألا يزكى", "وأما من جاءك يسعى", "وهو يخشى", "فأنت عنه تلهى", "كلا إنها تذكرة", "فمن شاء ذكره", "في صحف مكرمة", "مرفوعة مطهرة", "بأيدي سفرة", "كرام بررة", "قتل الإنسان ما أكفره", "من أي شيء خلقه", "من نطفة خلقه فقدره", "ثم السبيل يسره", "ثم أماته فأقبره", "ثم إذا شاء أنشره", "كلا لما يقض ما أمره", "فلينظر الإنسان إلى طعامه", "أنا صببنا الماء صبا", "ثم شققنا الأرض شقا", "فأنبتنا فيها حبا", "وعنبا وقضبا", "وزيتونا ونخلا", "وحدائق غلبا", "وفاكهة وأبا", "متاعا لكم ولأنعامكم", "فإذا جاءت الصاخة", "يوم يفر المرء من أخيه", "وأمه وأبيه", "وصاحبته وبنيه", "لكل امرئ منهم يومئذ شأن يغنيه", "وجوه يومئذ مسفرة", "ضاحكة مستبشرة", "ووجوه يومئذ عليها غبرة", "ترهقها قترة", "أولئك هم الكفرة الفجرة"],
+  "التكوير":["إذا الشمس كورت", "وإذا النجوم انكدرت", "وإذا الجبال سيرت", "وإذا العشار عطلت", "وإذا الوحوش حشرت", "وإذا البحار سجرت", "وإذا النفوس زوجت", "وإذا الموءودة سئلت", "بأي ذنب قتلت", "وإذا الصحف نشرت", "وإذا السماء كشطت", "وإذا الجحيم سعرت", "وإذا الجنة أزلفت", "علمت نفس ما أحضرت", "فلا أقسم بالخنس", "الجوار الكنس", "والليل إذا عسعس", "والصبح إذا تنفس", "إنه لقول رسول كريم", "ذي قوة عند ذي العرش مكين", "مطاع ثم أمين", "وما صاحبكم بمجنون", "ولقد رآه بالأفق المبين", "وما هو على الغيب بضنين", "وما هو بقول شيطان رجيم", "فأين تذهبون", "إن هو إلا ذكر للعالمين", "لمن شاء منكم أن يستقيم", "وما تشاءون إلا أن يشاء الله رب العالمين"],
+  "الانفطار":["إذا السماء انفطرت", "وإذا الكواكب انتثرت", "وإذا البحار فجرت", "وإذا القبور بعثرت", "علمت نفس ما قدمت وأخرت", "يا أيها الإنسان ما غرك بربك الكريم", "الذي خلقك فسواك فعدلك", "في أي صورة ما شاء ركبك", "كلا بل تكذبون بالدين", "وإن عليكم لحافظين", "كراما كاتبين", "يعلمون ما تفعلون", "إن الأبرار لفي نعيم", "وإن الفجار لفي جحيم", "يصلونها يوم الدين", "وما هم عنها بغائبين", "وما أدراك ما يوم الدين", "ثم ما أدراك ما يوم الدين", "يوم لا تملك نفس لنفس شيئا والأمر يومئذ لله"],
+  "المطففين":["ويل للمطففين", "الذين إذا اكتالوا على الناس يستوفون", "وإذا كالوهم أو وزنوهم يخسرون", "ألا يظن أولئك أنهم مبعوثون", "ليوم عظيم", "يوم يقوم الناس لرب العالمين", "كلا إن كتاب الفجار لفي سجين", "وما أدراك ما سجين", "كتاب مرقوم", "ويل يومئذ للمكذبين", "الذين يكذبون بيوم الدين", "وما يكذب به إلا كل معتد أثيم", "إذا تتلى عليه آياتنا قال أساطير الأولين", "كلا بل ران على قلوبهم ما كانوا يكسبون", "كلا إنهم عن ربهم يومئذ لمحجوبون", "ثم إنهم لصالو الجحيم", "ثم يقال هذا الذي كنتم به تكذبون", "كلا إن كتاب الأبرار لفي عليين", "وما أدراك ما عليون", "كتاب مرقوم", "يشهده المقربون", "إن الأبرار لفي نعيم", "على الأرائك ينظرون", "تعرف في وجوههم نضرة النعيم", "يسقون من رحيق مختوم", "ختامه مسك وفي ذلك فليتنافس المتنافسون", "ومزاجه من تسنيم", "عينا يشرب بها المقربون", "إن الذين أجرموا كانوا من الذين آمنوا يضحكون", "وإذا مروا بهم يتغامزون", "وإذا انقلبوا إلى أهلهم انقلبوا فكهين", "وإذا رأوهم قالوا إن هؤلاء لضالون", "وما أرسلوا عليهم حافظين", "فاليوم الذين آمنوا من الكفار يضحكون", "على الأرائك ينظرون", "هل ثوب الكفار ما كانوا يفعلون"],
+  "الانشقاق":["إذا السماء انشقت", "وأذنت لربها وحقت", "وإذا الأرض مدت", "وألقت ما فيها وتخلت", "وأذنت لربها وحقت", "يا أيها الإنسان إنك كادح إلى ربك كدحا فملاقيه", "فأما من أوتي كتابه بيمينه", "فسوف يحاسب حسابا يسيرا", "وينقلب إلى أهله مسرورا", "وأما من أوتي كتابه وراء ظهره", "فسوف يدعو ثبورا", "ويصلى سعيرا", "إنه كان في أهله مسرورا", "إنه ظن أن لن يحور", "بلى إن ربه كان به بصيرا", "فلا أقسم بالشفق", "والليل وما وسق", "والقمر إذا اتسق", "لتركبن طبقا عن طبق", "فما لهم لا يؤمنون", "وإذا قرئ عليهم القرآن لا يسجدون", "بل الذين كفروا يكذبون", "والله أعلم بما يوعون", "فبشرهم بعذاب أليم", "إلا الذين آمنوا وعملوا الصالحات لهم أجر غير ممنون"],
+  "البروج":["والسماء ذات البروج", "واليوم الموعود", "وشاهد ومشهود", "قتل أصحاب الأخدود", "النار ذات الوقود", "إذ هم عليها قعود", "وهم على ما يفعلون بالمؤمنين شهود", "وما نقموا منهم إلا أن يؤمنوا بالله العزيز الحميد", "الذي له ملك السماوات والأرض والله على كل شيء شهيد", "إن الذين فتنوا المؤمنين والمؤمنات ثم لم يتوبوا فلهم عذاب جهنم ولهم عذاب الحريق", "إن الذين آمنوا وعملوا الصالحات لهم جنات تجري من تحتها الأنهار ذلك الفوز الكبير", "إن بطش ربك لشديد", "إنه هو يبدئ ويعيد", "وهو الغفور الودود", "ذو العرش المجيد", "فعال لما يريد", "هل أتاك حديث الجنود", "فرعون وثمود", "بل الذين كفروا في تكذيب", "والله من ورائهم محيط", "بل هو قرآن مجيد", "في لوح محفوظ"],
+  "الطارق":["والسماء والطارق", "وما أدراك ما الطارق", "النجم الثاقب", "إن كل نفس لما عليها حافظ", "فلينظر الإنسان مم خلق", "خلق من ماء دافق", "يخرج من بين الصلب والترائب", "إنه على رجعه لقادر", "يوم تبلى السرائر", "فما له من قوة ولا ناصر", "والسماء ذات الرجع", "والأرض ذات الصدع", "إنه لقول فصل", "وما هو بالهزل", "إنهم يكيدون كيدا", "وأكيد كيدا", "فمهل الكافرين أمهلهم رويدا"],
+  "الأعلى":["سبح اسم ربك الأعلى", "الذي خلق فسوى", "والذي قدر فهدى", "والذي أخرج المرعى", "فجعله غثاء أحوى", "سنقرئك فلا تنسى", "إلا ما شاء الله إنه يعلم الجهر وما يخفى", "ونيسرك لليسرى", "فذكر إن نفعت الذكرى", "سيذكر من يخشى", "ويتجنبها الأشقى", "الذي يصلى النار الكبرى", "ثم لا يموت فيها ولا يحيى", "قد أفلح من تزكى", "وذكر اسم ربه فصلى", "بل تؤثرون الحياة الدنيا", "والآخرة خير وأبقى", "إن هذا لفي الصحف الأولى", "صحف إبراهيم وموسى"],
+  "الغاشية":["هل أتاك حديث الغاشية", "وجوه يومئذ خاشعة", "عاملة ناصبة", "تصلى نارا حامية", "تسقى من عين آنية", "ليس لهم طعام إلا من ضريع", "لا يسمن ولا يغني من جوع", "وجوه يومئذ ناعمة", "لسعيها راضية", "في جنة عالية", "لا تسمع فيها لاغية", "فيها عين جارية", "فيها سرر مرفوعة", "وأكواب موضوعة", "ونمارق مصفوفة", "وزرابي مبثوثة", "أفلا ينظرون إلى الإبل كيف خلقت", "وإلى السماء كيف رفعت", "وإلى الجبال كيف نصبت", "وإلى الأرض كيف سطحت", "فذكر إنما أنت مذكر", "لست عليهم بمسيطر", "إلا من تولى وكفر", "فيعذبه الله العذاب الأكبر", "إن إلينا إيابهم", "ثم إن علينا حسابهم"],
+  "الفجر":["والفجر", "وليال عشر", "والشفع والوتر", "والليل إذا يسر", "هل في ذلك قسم لذي حجر", "ألم تر كيف فعل ربك بعاد", "إرم ذات العماد", "التي لم يخلق مثلها في البلاد", "وثمود الذين جابوا الصخر بالواد", "وفرعون ذي الأوتاد", "الذين طغوا في البلاد", "فأكثروا فيها الفساد", "فصب عليهم ربك سوط عذاب", "إن ربك لبالمرصاد", "فأما الإنسان إذا ما ابتلاه ربه فأكرمه ونعمه فيقول ربي أكرمن", "وأما إذا ما ابتلاه فقدر عليه رزقه فيقول ربي أهانن", "كلا بل لا تكرمون اليتيم", "ولا تحاضون على طعام المسكين", "وتأكلون التراث أكلا لما", "وتحبون المال حبا جما", "كلا إذا دكت الأرض دكا دكا", "وجاء ربك والملك صفا صفا", "وجيء يومئذ بجهنم يومئذ يتذكر الإنسان وأنى له الذكرى", "يقول يا ليتني قدمت لحياتي", "فيومئذ لا يعذب عذابه أحد", "ولا يوثق وثاقه أحد", "يا أيتها النفس المطمئنة", "ارجعي إلى ربك راضية مرضية", "فادخلي في عبادي", "وادخلي جنتي"],
+  "البلد":["لا أقسم بهذا البلد", "وأنت حل بهذا البلد", "ووالد وما ولد", "لقد خلقنا الإنسان في كبد", "أيحسب أن لن يقدر عليه أحد", "يقول أهلكت مالا لبدا", "أيحسب أن لم يره أحد", "ألم نجعل له عينين", "ولسانا وشفتين", "وهديناه النجدين", "فلا اقتحم العقبة", "وما أدراك ما العقبة", "فك رقبة", "أو إطعام في يوم ذي مسغبة", "يتيما ذا مقربة", "أو مسكينا ذا متربة", "ثم كان من الذين آمنوا وتواصوا بالصبر وتواصوا بالمرحمة", "أولئك أصحاب الميمنة", "والذين كفروا بآياتنا هم أصحاب المشأمة", "عليهم نار مؤصدة"],
+  "الشمس":["والشمس وضحاها", "والقمر إذا تلاها", "والنهار إذا جلاها", "والليل إذا يغشاها", "والسماء وما بناها", "والأرض وما طحاها", "ونفس وما سواها", "فألهمها فجورها وتقواها", "قد أفلح من زكاها", "وقد خاب من دساها", "كذبت ثمود بطغواها", "إذ انبعث أشقاها", "فقال لهم رسول الله ناقة الله وسقياها", "فكذبوه فعقروها فدمدم عليهم ربهم بذنبهم فسواها", "ولا يخاف عقباها"],
+  "الليل":["والليل إذا يغشى", "والنهار إذا تجلى", "وما خلق الذكر والأنثى", "إن سعيكم لشتى", "فأما من أعطى واتقى", "وصدق بالحسنى", "فسنيسره لليسرى", "وأما من بخل واستغنى", "وكذب بالحسنى", "فسنيسره للعسرى", "وما يغني عنه ماله إذا تردى", "إن علينا للهدى", "وإن لنا للآخرة والأولى", "فأنذرتكم نارا تلظى", "لا يصلاها إلا الأشقى", "الذي كذب وتولى", "وسيجنبها الأتقى", "الذي يؤتي ماله يتزكى", "وما لأحد عنده من نعمة تجزى", "إلا ابتغاء وجه ربه الأعلى", "ولسوف يرضى"],
+  "العلق":["اقرأ باسم ربك الذي خلق", "خلق الإنسان من علق", "اقرأ وربك الأكرم", "الذي علم بالقلم", "علم الإنسان ما لم يعلم", "كلا إن الإنسان ليطغى", "أن رآه استغنى", "إن إلى ربك الرجعى", "أرأيت الذي ينهى", "عبدا إذا صلى", "أرأيت إن كان على الهدى", "أو أمر بالتقوى", "أرأيت إن كذب وتولى", "ألم يعلم بأن الله يرى", "كلا لئن لم ينته لنسفعا بالناصية", "ناصية كاذبة خاطئة", "فليدع ناديه", "سندع الزبانية", "كلا لا تطعه واسجد واقترب"],
+  "البينة":["لم يكن الذين كفروا من أهل الكتاب والمشركين منفكين حتى تأتيهم البينة", "رسول من الله يتلو صحفا مطهرة", "فيها كتب قيمة", "وما تفرق الذين أوتوا الكتاب إلا من بعد ما جاءتهم البينة", "وما أمروا إلا ليعبدوا الله مخلصين له الدين حنفاء ويقيموا الصلاة ويؤتوا الزكاة وذلك دين القيمة", "إن الذين كفروا من أهل الكتاب والمشركين في نار جهنم خالدين فيها أولئك هم شر البرية", "إن الذين آمنوا وعملوا الصالحات أولئك هم خير البرية", "جزاؤهم عند ربهم جنات عدن تجري من تحتها الأنهار خالدين فيها أبدا رضي الله عنهم ورضوا عنه ذلك لمن خشي ربه"],
+  "الفيل":["ألم تر كيف فعل ربك بأصحاب الفيل","ألم يجعل كيدهم في تضليل","وأرسل عليهم طيرا أبابيل","ترميهم بحجارة من سجيل","فجعلهم كعصف مأكول"]
+};
+const NUMS = [["الفاتحة",1],["البقرة",2],["آل عمران",3],["الكهف",18],["مريم",19],["يس",36],["الرحمن",55],["الملك",67],["النبأ",78],["الفجر",89],["العصر",103],["الفيل",105],["قريش",106],["الكوثر",108],["النصر",110],["الإخلاص",112],["النازعات",79],["عبس",80],["التكوير",81],["الانفطار",82],["المطففين",83],["الانشقاق",84],["البروج",85],["الطارق",86],["الأعلى",87],["الغاشية",88],["البلد",90],["الشمس",91],["الليل",92],["العلق",96],["البينة",98],["الضحى",93],["الشرح",94],["التين",95],["القدر",97],["الزلزلة",99],["العاديات",100],["القارعة",101],["التكاثر",102],["الهمزة",104],["الماعون",107],["الكافرون",109],["المسد",111],["الفلق",113],["الناس",114]];
+const RULES = ["إظهار","إدغام بغنة","إدغام بلا غنة","إقلاب","إخفاء"];
+const WHY = {"إظهار":"لأن بعد النون الساكنة أو التنوين حرفًا من حروف الحلق (ء هـ ع ح غ خ).","إدغام بغنة":"لأن بعدها حرفًا من (ي ن م و) في كلمتين.","إدغام بلا غنة":"لأن بعدها لامًا أو راءً.","إقلاب":"لأن بعدها حرف الباء، فتُقلب ميمًا مخفاة.","إخفاء":"لأن بعدها حرفًا من حروف الإخفاء الخمسة عشر."};
+const TAJ = [["من"," آمن",0],["من"," يقول",1],["من"," ربهم",2],["من"," بعد",3],["من"," قبل",4],["عليم"," حكيم",0],["سميع"," بصير",3],["خيرا"," يره",1],["من"," شر",4],["من"," لدن",2],["أنعمت","",0],["منكم","",4],["أنبئهم","",3],["ينهون","",0],["هدى"," للمتقين",2],["من"," ماء",1]];
+const TJ = {
+  taj:{rules:RULES, why:WHY, items:TAJ.map(q=>[q[0]+q[1],q[2]])},
+  mim:{rules:["إظهار شفوي","إدغام شفوي","إخفاء شفوي"],
+    why:{"إظهار شفوي":"لأن بعد الميم الساكنة حرفًا غير الميم والباء.","إدغام شفوي":"لأن بعد الميم الساكنة ميمًا، فتُدغم فيها مع الغنة.","إخفاء شفوي":"لأن بعد الميم الساكنة باءً، فتُخفى مع الغنة."},
+    items:[["ترميهم بحجارة",2],["ولكم ما كسبتم",1],["هم فيها خالدون",0],["وهم بالآخرة",2],["عليهم ولا",0],["كم من فئة",1],["أنتم عابدون",0],["يعتصم بالله",2],["لهم ما يشاءون",1],["أطعمهم من جوع",1],["ألم نشرح",0],["إن ربهم بهم",2],["أم لم تنذرهم",0],["آمنهم من خوف",1]]}
+};
+const QUIZ = [
+  ["كم عدد سور القرآن الكريم؟",["١١٤","١١٣","١٢٠"],0],
+  ["كم عدد أجزاء القرآن الكريم؟",["٣٠","٢٠","٦٠"],0],
+  ["ما أطول سورة في القرآن الكريم؟",["البقرة","آل عمران","النساء"],0],
+  ["ما أقصر سورة في القرآن الكريم؟",["الكوثر","العصر","الإخلاص"],0],
+  ["ما السورة التي لا تبدأ بالبسملة؟",["التوبة","الأنفال","يونس"],0],
+  ["ما السورة التي ذُكرت فيها البسملة مرتين؟",["النمل","الفاتحة","يس"],0],
+  ["ما أول ما نزل من القرآن الكريم؟",["أول سورة العلق","سورة الفاتحة","أول سورة المدثر"],0],
+  ["ما السورة التي تُسمّى «أم الكتاب»؟",["الفاتحة","البقرة","الإخلاص"],0],
+  ["ما السورة التي تعدل ثلث القرآن؟",["الإخلاص","الفلق","الكوثر"],0],
+  ["في أي شهر نزل القرآن الكريم؟",["رمضان","شعبان","ذو الحجة"],0],
+  ["ما السورة التي سُمّيت باسم امرأة؟",["مريم","النساء","الممتحنة"],0],
+  ["أيّ هذه السور سُمّيت باسم نبي؟",["يوسف","الكهف","الرعد"],0]
+];
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ar = n => Number(n).toLocaleString("ar");
+const shuf = a => { const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]} return b; };
+const shufNew = a => { if(a.length<2) return a.slice(); let b; do b=shuf(a); while(b.every((x,i)=>x===a[i])); return b; };
+const SN = Object.fromEntries(NUMS);
+const SK = Object.keys(S).sort((a,b)=>SN[a]-SN[b]);
+const UNITS = SK.flatMap(k=>{ const v=S[k], n=v.length; if(n<=12) return [{key:k,s:k,from:0,v}];
+  const parts=Math.ceil(n/10), size=Math.ceil(n/parts), out=[];
+  for(let f=0;f<n;f+=size) out.push({key:`${k} (${ar(f+1)}–${ar(Math.min(n,f+size))})`,s:k,from:f,v:v.slice(f,f+size)});
+  return out; });
+const U = Object.fromEntries(UNITS.map(u=>[u.key,u]));
+const surahOpts = sel => UNITS.map(u=>`<option value="${esc(u.key)}"${u.key===sel?" selected":""}>${esc(u.key)}</option>`).join("");
+// pick a blank word from a verse
+const pickWord = v => { const w=v.split(" "); const c=w.map((x,i)=>i).filter(i=>w[i].length>=3); const i=c.length?c[Math.floor(Math.random()*c.length)]:0; return {words:w,i}; };
+const ALLV = SK.flatMap(k=>S[k].map(v=>[v,k]));
+const UNIQ = ALLV.filter(([v])=>v.split(" ").length>=3 && v.split(" ").length<=9 && ALLV.filter(x=>x[0]===v).length===1 && v!=="بسم الله الرحمن الرحيم");
+const nearNums = n => shuf([n, ...shuf([n-2,n-1,n+1,n+2,n+3].filter(x=>x>=3&&x!==n)).slice(0,2)]);
+
+/* ---------- state ---------- */
+let st = {act:"order", surah:"الفاتحة", pt:"order", ps:"الإخلاص"};
+const save = () => { try{ localStorage.setItem("qa", JSON.stringify(st)); }catch(e){} };
+try { Object.assign(st, JSON.parse(localStorage.getItem("qa")||"{}")); } catch(e){}
+if(!U[st.surah]) st.surah="الفاتحة"; if(!U[st.ps]) st.ps="الإخلاص";
+
+/* ---------- interactive ---------- */
+const ACTS = [
+  {id:"order",n:"رتّب الآيات",d:"اضغط على الآيات بالترتيب الصحيح.",surah:true},
+  {id:"fill",n:"أكمل الكلمة الناقصة",d:"اختر الكلمة التي تكمل الآية.",surah:true},
+  {id:"match",n:"صِل السورة برقمها",d:"اضغط اسم السورة ثم رقمها في المصحف.",surah:false},
+  {id:"next",n:"ما الآية التالية؟",d:"اختر الآية التي تأتي بعد هذه الآية.",surah:true},
+  {id:"which",n:"من أي سورة؟",d:"اقرأ الآية واختر السورة التي وردت فيها.",surah:false},
+  {id:"count",n:"كم عدد آياتها؟",d:"اختر عدد آيات السورة.",surah:false},
+  {id:"taj",n:"أحكام النون الساكنة",d:"ما حكم النون الساكنة أو التنوين في هذا الموضع؟",surah:false},
+  {id:"mim",n:"أحكام الميم الساكنة",d:"ما حكم الميم الساكنة في هذا الموضع؟",surah:false},
+  {id:"quiz",n:"مسابقة معلومات",d:"أسئلة عامة عن القرآن الكريم.",surah:false}
+];
+let g = {};
+const P = $("player");
+
+function renderTabs(){
+  $("tabs").innerHTML = ACTS.map(a=>`<button type="button" role="tab" data-a="${a.id}" aria-selected="${a.id===st.act}">${a.n}</button>`).join("");
+}
+function head(extra=""){
+  const a = ACTS.find(x=>x.id===st.act);
+  return `<div class="phead"><div><h3>${a.n}</h3><p>${a.d}</p></div><div class="ctl">${a.surah?`<label>السورة<select id="isurah">${surahOpts(st.surah)}</select></label>`:""}<button type="button" class="lite" id="restart">من جديد</button></div></div>${extra}`;
+}
+function scoreBar(done,total){
+  return `<div class="score"><span>صحيح: <b>${ar(g.right||0)}</b></span><span>أخطاء: <b>${ar(g.wrong||0)}</b></span><span>${ar(done)} من ${ar(total)}</span></div><div class="prog"><i style="width:${total?done/total*100:0}%"></i></div>`;
+}
+function winBox(){
+  const stars = g.wrong===0 ? "ممتاز! بلا أي خطأ" : g.wrong<=2 ? "أحسنت! أخطاء قليلة" : "جيد، حاول مرة أخرى لتقلّل الأخطاء";
+  return `<div class="win"><h3>بارك الله فيك</h3><p>${stars} — صحيح ${ar(g.right)}، أخطاء ${ar(g.wrong)}</p><button type="button" class="btn gold" id="again">العب مرة أخرى</button></div>`;
+}
+function start(){
+  const u0 = U[st.surah], v = u0.v;
+  if(st.act==="order") g = {from:u0.from, verses:v, pool:shufNew(v.map((t,i)=>i)), k:0, right:0, wrong:0};
+  if(st.act==="fill") g = {qs:shuf(v.map(x=>x)).map(x=>{const p=pickWord(x);const others=[...new Set(v.join(" ").split(" ").filter(w=>w!==p.words[p.i]&&w.length>=2))];return {...p,opts:shuf([p.words[p.i],...shuf(others).slice(0,2)])}}), k:0, right:0, wrong:0};
+  if(st.act==="match"){ const pairs = shuf(NUMS).slice(0,6); g = {pairs, names:shuf(pairs), nums:shuf(pairs), sel:null, done:[], right:0, wrong:0}; }
+  if(st.act==="taj"||st.act==="mim"){ const T=TJ[st.act]; g = {qs:shuf(T.items).slice(0,8).map(([t,r])=>({q:t,c:T.rules[r],o:T.rules,w:T.why[T.rules[r]],big:1})), k:0, right:0, wrong:0, ans:null}; }
+  if(st.act==="next"){ g = {qs:shuf(v.slice(0,-1).map((t,i)=>i).filter(i=>v.filter(x=>x===v[i]).length===1)).map(i=>{ const c=v[i+1]; const others=shuf([...new Set(v.filter((x,j)=>j!==i&&x!==c&&x!==v[i]))]).slice(0,2); return {q:v[i],c,o:shuf([c,...others]),big:1,qr:1}; }), k:0, right:0, wrong:0, ans:null}; }
+  if(st.act==="which"){ g = {qs:shuf(UNIQ).slice(0,8).map(([t,k])=>({q:t,c:"سورة "+k,o:shuf(["سورة "+k,...shuf(SK.filter(x=>x!==k)).slice(0,2).map(x=>"سورة "+x)]),big:1})), k:0, right:0, wrong:0, ans:null}; }
+  if(st.act==="count"){ g = {qs:shuf(SK).slice(0,8).map(k=>{const n=S[k].length; return {q:"كم عدد آيات سورة "+k+"؟",c:ar(n),o:nearNums(n).map(ar)};}), k:0, right:0, wrong:0, ans:null}; }
+  if(st.act==="quiz") g = {qs:shuf(QUIZ).slice(0,8).map(q=>({q:q[0],c:q[1][q[2]],o:shuf(q[1])})), k:0, right:0, wrong:0, ans:null};
+  draw();
+}
+function draw(){
+  const a = st.act;
+  if(a==="order"){
+    const total=g.verses.length;
+    if(g.k>=total){ P.innerHTML = head()+scoreBar(total,total)+`<div class="done-list quran">${g.verses.map((t,i)=>`<div><span>${ar(g.from+i+1)}</span>${esc(t)}</div>`).join("")}</div>`+winBox(); return; }
+    P.innerHTML = head()+scoreBar(g.k,total)+
+      `<div class="done-list quran">${g.verses.slice(0,g.k).map((t,i)=>`<div><span>${ar(g.from+i+1)}</span>${esc(t)}</div>`).join("")}</div>`+
+      `<p class="pnote">الآية رقم ${ar(g.from+g.k+1)}:</p><div class="pool">${g.pool.filter(i=>i>=g.k).map(i=>`<button type="button" data-i="${i}">${esc(g.verses[i])}</button>`).join("")}</div>`;
+  }
+  if(a==="fill"){
+    const total=g.qs.length;
+    if(g.k>=total){ P.innerHTML=head()+scoreBar(total,total)+winBox(); return; }
+    const q=g.qs[g.k];
+    P.innerHTML = head()+scoreBar(g.k,total)+
+      `<div class="quran">${q.words.map((w,i)=>i===q.i?`<span class="blank" id="blank">${g.ans?esc(w):"&nbsp;"}</span>`:esc(w)).join(" ")}</div>`+
+      `<div class="opts">${q.opts.map(o=>`<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  }
+  if(a==="match"){
+    const total=g.pairs.length;
+    if(g.done.length>=total){ P.innerHTML=head()+scoreBar(total,total)+winBox(); return; }
+    const isDone = n => g.done.includes(n);
+    P.innerHTML = head()+scoreBar(g.done.length,total)+
+      `<div class="match"><div class="col">${g.names.map(([n])=>`<button type="button" data-n="${esc(n)}" class="${isDone(n)?"ok":g.sel===n?"sel":""}" ${isDone(n)?"disabled":""}>سورة ${esc(n)}</button>`).join("")}</div>
+      <div class="col">${g.nums.map(([n,x])=>`<button type="button" data-x="${x}" class="${isDone(n)?"ok":""}" ${isDone(n)?"disabled":""}>${ar(x)}</button>`).join("")}</div></div>`;
+  }
+  if(g.qs && a!=="fill"){
+    const total=g.qs.length;
+    if(g.k>=total){ P.innerHTML=head()+scoreBar(total,total)+winBox(); return; }
+    const q=g.qs[g.k];
+    const opts=q.o, right=q.c;
+    const body = q.big ? `<div class="quran" style="font-size:${q.qr?"clamp(24px,3.4vw,32px)":"clamp(28px,4.4vw,40px)"}">${esc(q.q)}</div>` : `<div class="q">${esc(q.q)}</div>`;
+    P.innerHTML = head()+scoreBar(g.k,total)+body+
+      `<div class="opts${q.qr?"":" sans"}">${opts.map(o=>`<button type="button" data-o="${esc(o)}" class="${g.ans? (o===right?"ok":o===g.ans?"bad":""):""}" ${g.ans?"disabled":""}>${esc(o)}</button>`).join("")}</div>`+
+      (g.ans? (q.w?`<div class="explain"><b>${esc(right)}:</b> ${q.w}</div>`:"")+`<div class="next"><button type="button" class="btn gold" id="nxt">التالي</button></div>`:"");
+  }
+}
+P.addEventListener("change", e=>{ if(e.target.id==="isurah"){ st.surah=e.target.value; save(); start(); } });
+P.addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.id==="restart"||b.id==="again") return start();
+  if(b.id==="nxt"){ g.k++; g.ans=null; return draw(); }
+  const a = st.act;
+  if(a==="order" && b.dataset.i){
+    if(g.verses[+b.dataset.i]===g.verses[g.k]){ g.right++; g.k++; draw(); }
+    else { g.wrong++; b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad"); setTimeout(()=>b.classList.remove("bad"),600); }
+  }
+  if(a==="fill" && b.dataset.o!==undefined && !g.ans){
+    const q=g.qs[g.k];
+    if(b.dataset.o===q.words[q.i]){ g.right++; g.ans=1; b.classList.add("ok"); $("blank").textContent=q.words[q.i]; setTimeout(()=>{g.k++;g.ans=null;draw();},900); }
+    else { g.wrong++; b.classList.add("bad"); b.disabled=true; }
+  }
+  if(a==="match"){
+    if(b.dataset.n){ g.sel=b.dataset.n; draw(); }
+    else if(b.dataset.x && g.sel){
+      const p=g.pairs.find(([n])=>n===g.sel);
+      if(p[1]===+b.dataset.x){ g.right++; g.done.push(g.sel); g.sel=null; draw(); }
+      else { g.wrong++; b.classList.add("bad"); setTimeout(()=>b.classList.remove("bad"),600); }
+    }
+  }
+  if(g.qs && a!=="fill" && b.dataset.o!==undefined && !g.ans){
+    const q=g.qs[g.k]; const right = q.c;
+    g.ans=b.dataset.o; if(g.ans===right) g.right++; else g.wrong++; draw();
+  }
+});
+$("tabs").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; st.act=b.dataset.a; save(); renderTabs(); start(); });
+
+/* ---------- printable ---------- */
+const PT = [
+  {id:"order",n:"رتّب الآيات",surah:true,key:true},
+  {id:"fill",n:"أكمل الفراغ",surah:true,key:true},
+  {id:"match",n:"صِل السورة برقمها",surah:false,key:true},
+  {id:"write",n:"اكتب السورة من حفظك",surah:true,key:true},
+  {id:"next",n:"اكتب الآية التالية",surah:true,key:true},
+  {id:"which",n:"من أي سورة؟",surah:false,key:true},
+  {id:"taj",n:"أحكام النون الساكنة",surah:false,key:true},
+  {id:"mim",n:"أحكام الميم الساكنة",surah:false,key:true},
+  {id:"track",n:"جدول متابعة الحفظ",surah:false,key:false},
+  {id:"cert",n:"شهادة تقدير",surah:false,key:false}
+];
+let pd = {};
+const val = id => $(id).value.trim();
+function fields(){
+  const nm = val("pname"), cl = val("pclass"), te = val("pteacher");
+  return `<div class="fields"><span>الاسم: ${nm?`<b>${esc(nm)}</b>`:"<i></i>"}</span><span>الحلقة: ${cl?`<b>${esc(cl)}</b>`:"<i></i>"}</span><span>التاريخ: <i></i></span></div>`;
+}
+const foot = () => `<div class="foot">${val("pteacher")?"المعلم: "+esc(val("pteacher"))+" · ":""}أنشطة قرآنية</div>`;
+const page = (title,sub,body,cls="") => `<div class="sheet ${cls}"><div class="frame"></div><h1>${title}</h1><p class="sub">${sub}</p>${body}${foot()}</div>`;
+function newPrintData(){
+  const v=U[st.ps].v;
+  pd = {
+    order: shufNew(v.map((t,i)=>i)),
+    fill: v.map(pickWord),
+    match: shuf(NUMS).slice(0,7),
+    matchR: null,
+    taj: shuf(TJ.taj.items).slice(0,8),
+    mim: shuf(TJ.mim.items).slice(0,8),
+    next: shuf(v.slice(0,-1).map((t,i)=>i).filter(i=>v.filter(x=>x===v[i]).length===1)).slice(0,6),
+    which: shuf(UNIQ).slice(0,7)
+  };
+  pd.matchR = shufNew(pd.match);
+}
+function sheetHTML(){
+  const t=st.pt, v=U[st.ps].v, F=U[st.ps].from, key=$("pkey").checked && PT.find(x=>x.id===t).key;
+  let out="", ans="";
+  if(t==="order"){
+    out = page(`رتّب آيات سورة ${esc(st.ps)}`,"اكتب رقم كل آية في المربع حسب ترتيبها في السورة",
+      fields()+`<ol class="ord qv">${pd.order.map(i=>`<li><span class="box"></span><span>${esc(v[i])}</span></li>`).join("")}</ol>`);
+    ans = `<ol class="ord qv">${pd.order.map(i=>`<li><span class="box ansh">${ar(F+i+1)}</span><span>${esc(v[i])}</span></li>`).join("")}</ol>`;
+  }
+  if(t==="fill"){
+    const bank = shuf(pd.fill.map(p=>p.words[p.i]));
+    out = page(`أكمل الفراغ — سورة ${esc(st.ps)}`,"اختر الكلمة المناسبة من الصندوق واكتبها في مكانها",
+      fields()+`<div class="bank">${bank.map(w=>`<span>${esc(w)}</span>`).join("")}</div><ol class="fill qv">${pd.fill.map(p=>`<li>${p.words.map((w,i)=>i===p.i?`<span class="gap">&nbsp;</span>`:esc(w)).join(" ")}</li>`).join("")}</ol>`);
+    ans = `<ol class="fill qv">${pd.fill.map(p=>`<li>${p.words.map((w,i)=>i===p.i?`<span class="gap ansh">${esc(w)}</span>`:esc(w)).join(" ")}</li>`).join("")}</ol>`;
+  }
+  if(t==="match"){
+    out = page("صِل السورة برقمها في المصحف","ارسم خطًا من اسم السورة إلى رقمها الصحيح",
+      fields()+`<div class="mt">${pd.match.map(([n],i)=>`<div class="a">سورة ${esc(n)} <span class="dot"></span></div><div></div><div class="b"><span class="dot"></span>${ar(pd.matchR[i][1])}<span></span></div>`).join("")}</div>`);
+    ans = `<table><tr><th>السورة</th><th>رقمها</th></tr>${pd.match.map(([n,x])=>`<tr><td>${esc(n)}</td><td class="ansh">${ar(x)}</td></tr>`).join("")}</table>`;
+  }
+  if(t==="taj"||t==="mim"){
+    const T=TJ[t], L=t==="taj"?"النون الساكنة أو التنوين":"الميم الساكنة";
+    out = page(t==="taj"?"أحكام النون الساكنة والتنوين":"أحكام الميم الساكنة","اكتب الحرف الذي بعد "+L+"، ثم اكتب الحكم",
+      fields()+`<div class="ins">الأحكام: ${T.rules.join(" · ")}</div><table><tr><th>الكلمة</th><th>الحرف الذي بعدها</th><th>الحكم</th></tr>${pd[t].map(q=>`<tr><td class="w">${esc(q[0])}</td><td></td><td></td></tr>`).join("")}</table>`);
+    ans = `<table><tr><th>الكلمة</th><th>الحكم</th></tr>${pd[t].map(q=>`<tr><td class="w">${esc(q[0])}</td><td class="ansh">${T.rules[q[1]]}</td></tr>`).join("")}</table>`;
+  }
+  if(t==="write"){
+    out = page(`اكتب سورة ${esc(st.ps)} من حفظك`,`عدد الآيات ${ar(v.length)} — أول كلمة من كل آية مكتوبة لتساعدك`,
+      fields()+`<ol class="wr">${v.map((x,i)=>`<li><span class="box">${ar(F+i+1)}</span><span class="qv">${esc(x.split(" ")[0])}</span><span class="ln"></span></li>`).join("")}</ol>`);
+    ans = `<ol class="ord qv">${v.map((x,i)=>`<li><span class="box ansh">${ar(F+i+1)}</span><span>${esc(x)}</span></li>`).join("")}</ol>`;
+  }
+  if(t==="next"){
+    out = page(`اكتب الآية التالية — سورة ${esc(st.ps)}`,"اقرأ الآية ثم اكتب الآية التي تليها في السطر",
+      fields()+`<ol class="nx">${pd.next.map(i=>`<li><div class="qv">${esc(v[i])}</div><div class="ln"></div></li>`).join("")}</ol>`);
+    ans = `<ol class="nx">${pd.next.map(i=>`<li><div class="qv">${esc(v[i])}</div><div class="qv ansh">${esc(v[i+1])}</div></li>`).join("")}</ol>`;
+  }
+  if(t==="which"){
+    const names=shuf([...new Set(pd.which.map(x=>x[1]))]);
+    out = page("من أي سورة هذه الآية؟","اكتب اسم السورة تحت كل آية، مستعينًا بالأسماء في الصندوق",
+      fields()+`<div class="bank">${names.map(n=>`<span>${esc(n)}</span>`).join("")}</div><ol class="nx">${pd.which.map(([x])=>`<li><div class="qv">${esc(x)}</div><div>سورة: <span class="gap">&nbsp;</span></div></li>`).join("")}</ol>`);
+    ans = `<table><tr><th>الآية</th><th>السورة</th></tr>${pd.which.map(([x,k])=>`<tr><td class="w">${esc(x)}</td><td class="ansh">${esc(k)}</td></tr>`).join("")}</table>`;
+  }
+  if(t==="track"){
+    const list = ["الفاتحة","الناس","الفلق","الإخلاص","المسد","النصر","الكافرون","الكوثر","الماعون","قريش","الفيل","الهمزة","العصر","التكاثر"];
+    out = page("جدول متابعة الحفظ","يوقّع المعلم أو وليّ الأمر عند كل تسميع، ويلوّن الطالب نجمة عند الإتقان",
+      fields()+`<table><tr><th>السورة</th><th>تسميع ١</th><th>تسميع ٢</th><th>مراجعة</th><th>الإتقان</th></tr>${list.map(s=>`<tr><td>${s}</td><td></td><td></td><td></td><td class="stars">☆☆☆</td></tr>`).join("")}</table>`);
+  }
+  if(t==="cert"){
+    const nm=val("pname"), why=val("preason")||"لتميّزه في حفظ كتاب الله وحسن تلاوته", cl=val("pclass"), te=val("pteacher");
+    out = `<div class="sheet cert"><div class="frame"></div>
+      <svg class="orn" viewBox="0 0 32 32"><g fill="none" stroke="#d9a441" stroke-width="1.2"><rect x="7" y="7" width="18" height="18"/><rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)"/><circle cx="16" cy="16" r="5"/></g><circle cx="16" cy="16" r="2" fill="#0d4a47"/></svg>
+      <h1>شهادة تقدير</h1>
+      <div class="to">يسرّنا أن نقدّم هذه الشهادة إلى</div>
+      <div class="nm">${nm?esc(nm):"&nbsp;"}</div>
+      <div class="why">${esc(why)}${cl?"، في "+esc(cl):""}، سائلين الله له التوفيق والسداد.<br>«خيركم من تعلّم القرآن وعلّمه»</div>
+      <div class="sig"><span>${te?esc(te):"المعلم"}</span><span>التاريخ</span></div></div>`;
+  }
+  if(key && ans) out += page("صفحة الإجابات",PT.find(x=>x.id===t).n+(PT.find(x=>x.id===t).surah?" — سورة "+esc(st.ps):""),ans);
+  return out;
+}
+function renderPTypes(){
+  $("ptypes").innerHTML = PT.map(p=>`<button type="button" data-t="${p.id}" aria-pressed="${p.id===st.pt}">${p.n}</button>`).join("");
+  const p = PT.find(x=>x.id===st.pt);
+  $("psurahL").hidden = !p.surah;
+  $("pkeyL").hidden = !p.key;
+  $("preasonL").hidden = st.pt!=="cert";
+  $("pnameL").firstChild.textContent = st.pt==="cert" ? "اسم المكرَّم" : "اسم الطالب";
+}
+function renderPaper(){
+  $("paper").innerHTML = sheetHTML();
+  fitPaper();
+}
+function fitPaper(){
+  const box=$("paper"), w=box.clientWidth-12;
+  box.querySelectorAll(".sheet").forEach(s=>{
+    const sw = s.classList.contains("cert")?1123:794, sh = s.offsetHeight;
+    const k = Math.min(1, w/sw);
+    s.style.transform = `scale(${k})`; s.style.transformOrigin = "top right";
+    s.style.marginBottom = `${-(sh*(1-k))+16}px`; s.style.marginInline = "0";
+  });
+}
+const paperRO = new ResizeObserver(fitPaper); paperRO.observe($("paper"));
+
+$("psurah").innerHTML = surahOpts(st.ps);
+$("ptypes").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; st.pt=b.dataset.t; save(); renderPTypes(); renderPaper(); });
+$("psurah").addEventListener("change", e=>{ st.ps=e.target.value; save(); newPrintData(); renderPaper(); });
+$("pshuf").addEventListener("click", ()=>{ newPrintData(); renderPaper(); });
+["pname","pclass","pteacher","preason"].forEach(id=>$(id).addEventListener("input", renderPaper));
+$("pkey").addEventListener("change", renderPaper);
+
+/* print / download */
+let dl = null;
+if (window.claude?.use) window.claude.use("downloads").then(d=>{ dl=d; if(d) $("pmsg").textContent="سيُحفظ ملف الورقة على جهازك، افتحه واضغط «اطبع»."; }).catch(()=>{});
+$("pgo").addEventListener("click", async ()=>{
+  const html = sheetHTML();
+  if (dl) {
+    const doc = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ورقة نشاط</title><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#eee}.bar{text-align:center;padding:14px}.bar button{font:700 18px sans-serif;padding:10px 28px;border-radius:99px;border:0;background:#0d4a47;color:#fff;cursor:pointer}.sheet{margin:0 auto 24px}@media print{.bar{display:none}body{background:#fff}}${$("sheetcss").textContent}</style></head><body><div class="bar"><button onclick="print()">اطبع الورقة</button></div>${html}</body></html>`;
+    const name = (PT.find(x=>x.id===st.pt).n+(PT.find(x=>x.id===st.pt).surah?" - "+st.ps:"")).replace(/\s+/g,"-")+".html";
+    try { await dl.save({filename:name, data:new Blob([doc],{type:"text/html"})}); $("pmsg").textContent="تم الحفظ. افتح الملف واضغط «اطبع الورقة»."; }
+    catch(e){ $("pmsg").textContent="لم يتم الحفظ. حاول مرة أخرى."; }
+    return;
+  }
+  $("printArea").innerHTML = html;
+  try { window.print(); } catch(e){}
+  $("pmsg").textContent = "إذا لم تظهر نافذة الطباعة، اضغط Ctrl+P (أو ⌘+P على ماك).";
+});
+addEventListener("afterprint", ()=>{ $("printArea").innerHTML=""; });
+
+/* restore across reloads */
+const hot = window.claude?.hot;
+hot?.snapshot?.(()=>({st, f:["pname","pclass","pteacher","preason"].map(i=>$(i).value), k:$("pkey").checked}));
+const boot = d => {
+  if(d?.st) Object.assign(st, d.st);
+  if(d?.f) ["pname","pclass","pteacher","preason"].forEach((i,n)=>{ if(typeof d.f[n]==="string") $(i).value=d.f[n]; });
+  if(d?.k) $("pkey").checked = true;
+  $("psurah").value = st.ps;
+  renderTabs(); start(); newPrintData(); renderPTypes(); renderPaper();
+};
+hot?.ready ? hot.ready(boot) : boot(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
